@@ -13,5 +13,16 @@ Example: If you name the file `my_node.json` and a datapack namespace of `some_d
 
 ## File Structure
 
-### `id`
-This is the id of the node that's used for many things. 
+```json5
+{
+  // This defines the ID of the research node. This part is not necessary (read the important statement above)
+  "id": "namespace:path"
+  
+  // OPTIONAL (defaults to air) - This defines the item (or block) icon to render. This may change in a future update to allow any 16x16 or 32x32 texture that is not an item.
+  "icon": {
+    "id": "minecraft:dirt" // Example: render dirt
+  }
+
+  "title"
+}
+```
