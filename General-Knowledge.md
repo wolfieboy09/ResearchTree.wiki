@@ -1,7 +1,3 @@
-> [!IMPORTANT]
-> **This page is a work in progress!**
-
-
 # Built-in Requirements
 This is a list of all the built-in requirements Research Tree provides for everyone.
 
@@ -68,3 +64,8 @@ Structure:
   "advancements": ["somemod:awesome_advancement", "anothermod:secret"]
 }
 ```
+
+# Built-in Rewards
+This is a list of all the built-in rewards Research Tree provides for everyone.
+
+**to be done**
