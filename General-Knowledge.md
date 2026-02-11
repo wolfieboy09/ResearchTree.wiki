@@ -52,7 +52,8 @@ Structure:
 ```json5
 {
   "id": "researchtree:dimension",
-  "dimensions": ["minecraft:the_nether", "minecraft:the_end"] // A list of dimensions (modded ones also supported) that the player has to visit.
+  // A list of dimensions (modded ones also supported) that the player has to visit.
+  "dimensions": ["minecraft:the_nether", "minecraft:the_end"]
 }
 ```
 
@@ -63,6 +64,7 @@ Structure:
 ```json5
 {
   "id": "researchtree:advancement",
-  "advancements": ["somemod:awesome_advancement", "anothermod:secret"] // A list of advancements the player needs to complete/have completed.
+  // A list of advancements the player needs to complete/have completed.
+  "advancements": ["somemod:awesome_advancement", "anothermod:secret"]
 }
 ```
