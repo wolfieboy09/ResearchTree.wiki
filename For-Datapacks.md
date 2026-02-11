@@ -123,3 +123,6 @@ For a list of all built-in requirements and rewards, please see the following pa
   }
 }
 ```
+
+# Creating Categories
+to be done
