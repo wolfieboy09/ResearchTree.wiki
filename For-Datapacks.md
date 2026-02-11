@@ -1,5 +1,5 @@
 > [!WARNING]
-> Datapack support only supports creating research nodes and categories. You can not delete nodes, categories, requirements, or rewards. This will soon change with further development.
+> Datapack support only supports creating research nodes and categories. You can not delete nodes or categories. Nor can you create custom requirements or rewards. Modification of categories and nodes is not yet supported. This will soon change with further development. 
 
 > [!IMPORTANT]
 > This will all be inside the `data` directory. \
