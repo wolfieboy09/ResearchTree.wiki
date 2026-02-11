@@ -91,6 +91,7 @@ Structure:
 > This will execute a command with permission level `2`, and it will be like the player ran it, ignoring player's permission level. \
 > To target the player, you can do `@s` or `@p` for the player who has been rewarded. \
 > Commands are not required to have a `/` at the start (eg. `/kill @p` will do the same as `kill @p`)
+
 Id: `researchtree:command` \
 Structure:
 ```json5
