@@ -110,6 +110,7 @@ Structure:
 ## Experience Reward
 Grants the player a given amount of experience or levels \
 Id: `researchtree:experience` \
+Structure:
 ```json5
 {
   "id": "researchtree:experience",
