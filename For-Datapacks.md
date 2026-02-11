@@ -117,7 +117,7 @@ For a list of all built-in requirements and rewards, please see the following pa
   // OPTIONAL (defaults to false) - If this node should remain hidden UNTIL all parent nodes are completed
   "hidden": true,
 
-  // OPTIONAL (defaults to 100 tps) - How many ticks it will take for each 1% of progress. "TPP" is short for "Ticks Per Percent."
+  // OPTIONAL (defaults to 100 tpp) - How many ticks it will take for each 1% of progress. "TPP" is short for "Ticks Per Percent."
   "progress_data": {
     "tpp": 30
   }
