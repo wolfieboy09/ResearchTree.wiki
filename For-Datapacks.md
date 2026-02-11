@@ -82,7 +82,7 @@ This structure will have all optional values listed as well, for clarity on what
       "type": "researchtree:item",
       "item": {
         "id": "minecraft:enchanted_book",
-        "count": 1,
+        "count": 1, // OPTIONAL - defaults to 1
         "components": {
           "minecraft:stored_enchantments": {
             "levels": {
