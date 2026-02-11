@@ -14,7 +14,7 @@ Example: If you name the file `my_node.json` and the datapack namespace `some_da
 ## File Structure
 This structure will have all optional values listed as well, for clarity on what basic things look like.
 
-For a list of all built-in requirements and rewards, please see the following page [General Knowledge](https://github.com/wolfieboy09/ResearchTree/wiki/General-Knowledge)
+**For a list of all built-in requirements and rewards, please see the following page [General Knowledge](https://github.com/wolfieboy09/ResearchTree/wiki/General-Knowledge)**
 
 ```json5
 {
