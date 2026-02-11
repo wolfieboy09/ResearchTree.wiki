@@ -5,5 +5,5 @@ This is a list of all the built-in requirements Research Tree provides for every
 > **This page is a work in progress!**
 
 ## Item Requirement
-A requirement for a
+A requirement for items to be inserted.
 Id: `researchtree:item`
