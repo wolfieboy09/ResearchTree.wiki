@@ -55,6 +55,20 @@ Structure:
 }
 ```
 
+## Timed Dimension Requirement
+Same thing as [Dimension Requirement](https://github.com/wolfieboy09/ResearchTree/wiki/General-Knowledge#dimension-requirement), but with one extra argument, making the player have to be in a dimension for a certain amount of time \
+Id: `researchtree:timed_dimension` \
+Structure: 
+```json5
+{
+  "id": "researchtree:timed_dimension",
+  "dimensions": ["spacemod:moon", "spacemod:mars"],
+
+  // Now with duration! This makes the player have to be in each dimension for the duration.
+  "duration": 840
+}
+```
+
 ## Advancement Requirement
 Requires the player to have unlocked/completed advancements. \
 Id: `researchtree:advancement` \
