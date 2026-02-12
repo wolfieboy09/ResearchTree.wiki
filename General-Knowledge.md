@@ -65,7 +65,7 @@ Structure:
   "dimensions": ["spacemod:moon", "spacemod:mars"],
 
   // Now with duration! This makes the player have to be in each dimension for the duration.
-  "duration": 840
+  "duration": 840 // This is in the number of ticks the player has to wait for
 }
 ```
 
