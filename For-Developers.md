@@ -2,7 +2,109 @@
 to be done
 
 # Creating Custom Requirements
-to be done
+## Step One - Creating the class
+> [!NOTE]
+> For real-world examples of what requirements look like, see [here](https://github.com/wolfieboy09/ResearchTree/tree/master/src/main/java/dev/wolfieboy09/researchtree/requirements)
+
+Step one for creating a requirement is making the class for it. For this example, a `record` will be used. For more advanced requirements, a `class` would be used.
+
+When implementing `ResearchRequirement`, the type is required.
+For this example, we will require the player to be at a minimum Y-level.
+
+```java
+public record CertainYLevelRequirement(
+  int yLevel
+) implements ResearchRequirement<Integer> {
+
+    // A codec is super important for the registration of this requirement.
+    // The codec will define how the structure of the JSON.
+    // Refer to https://github.com/wolfieboy09/ResearchTree/wiki/General-Knowledge for how structures look built-in. 
+    // It will change depending on how you made this codec.
+
+    // For this example, we will use 
+    public static final MapCodec<EnergyRequirement> CODEC = RecordCodecBuilder.mapCodec(instance ->
+            instance.group(
+                    Codec.INT.fieldOf("level").forGetter(CertainYLevelRequirement::yLevel)
+            ).apply(instance, CertainYLevelRequirement::new)
+    );
+
+    // Normally, this would be to validate if something could be accepted into the requirement. Due to this just being an int, nothing needs to be done.
+    // Example: Refer to ItemRequirement.java lines 70 to 75.
+    @Override
+    public boolean accepts(Integer energy) {
+        return false;
+    }
+
+
+    // Due to this requirement, not consuming anything, just return 0
+    @Override
+    public Integer consume(Player player, Integer resource) {
+        return 0;
+    }
+
+    // This is where we would check if the player meets this requirement. 
+    @Override
+    public boolean isMet(Player player) {
+        // Check if the player is equal to or above the stated Y-level.
+        return player.position().y >= this.yLevel;
+    }
+
+    // This is where we get the progress for the requirement.
+    // For this example, it's really just 1 or 0, so check the player's y-level and return on that.
+    @Override
+    public float getProgress(Player player) {
+        return player.position().y >= this.yLevel ? 1 : 0;
+    }
+
+    // Here is where we would get the component for this requirement.
+    // The translation JSON would have "requirement.my_mod.y_level": "Be equal or above y {}"
+    @Override
+    public @NotNull Component getDisplayText() {
+        return Component.translatable("requirement.my_mod.y_level", this.yLevel);
+    }
+
+    // Here is where we point to the requirement type
+    @Override
+    public @NotNull ResearchRequirementType<?> getType() {
+        return MyModRequirements.Y_LEVEL.get();
+    }
+
+
+    // OPTIONAL FUNCTION
+    // This would simulate the consumption of a resource. 
+    // The default behavior is to just return the resource.
+    @Override
+    public Integer simulateConsume(Player player, Integer resource) {
+        return number;
+    }
+}
+```
+
+## Step Two - Registration
+Yipee! Now you get to *register* this requirement to fully exist.
+This would be the same as (mostly) any other registry.
+```java
+public class MyRequirementTypes {
+  // Create the registry to register to
+  public static final DeferredRegister<ResearchRequirementType<?>> REQUIREMENT_TYPES =
+            DeferredRegister.create(RTRequirementTypes.REQUIREMENT_TYPE_REGISTRY_KEY, "mod_id");
+
+  // Create the requirement type
+  public static final DeferredHolder<ResearchRequirementType<?>, ResearchRequirementType<CertainYLevelRequirement>> Y_LEVEL =
+            REQUIREMENT_TYPES.register("y_level", () -> new ResearchRequirementType<>(CertainYLevelRequirement.CODEC));
+}
+```
+
+Don't forget to register the `REQUIREMENT_TYPES` with your mod event bus (`IEventBus`), and you're done!
+Now you can use this requirement just like this:
+```json
+{
+  "id": "mod_id:y_level",
+  "level": 100
+}
+```
+That will require the player to be at y-level 100 or higher.
+
 
 # Creating Custom Rewards
 to be done
