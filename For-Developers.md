@@ -110,7 +110,7 @@ That will require the player to be at y-level 100 or higher.
 to be done
 
 # Datagen
-Creating stuff with datagen because making it by hand is way too much work.
+Lazyness empire, but also really useful and not time-consuming.
 
 ## Creating Research Nodes
 to be done
