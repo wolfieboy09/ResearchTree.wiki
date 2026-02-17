@@ -49,13 +49,6 @@ public record CertainYLevelRequirement(
         return player.position().y >= this.yLevel;
     }
 
-    // This is where we get the progress for the requirement.
-    // For this example, it's really just 1 or 0, so check the player's y-level and return on that.
-    @Override
-    public float getProgress(Player player) {
-        return player.position().y >= this.yLevel ? 1 : 0;
-    }
-
     // Here is where we would get the component for this requirement.
     // The translation JSON would have "requirement.my_mod.y_level": "Be equal or above y {}"
     @Override
@@ -70,12 +63,20 @@ public record CertainYLevelRequirement(
     }
 
 
-    // OPTIONAL FUNCTION
+    // OPTIONAL FUNCTIONS
     // This would simulate the consumption of a resource. 
     // The default behavior is to just return the resource.
     @Override
     public Integer simulateConsume(Player player, Integer resource) {
         return number;
+    }
+
+    // This is where we get the progress for the requirement.
+    // For this example, it's really just 1 or 0, so check the player's y-level and return on that.
+    // By default, this will do "return isMet(player) ? 1 : 0", but for examples, this is displayed.
+    @Override
+    public float getProgress(Player player) {
+        return player.position().y >= this.yLevel ? 1 : 0;
     }
 }
 ```
