@@ -107,7 +107,65 @@ That will require the player to be at y-level 100 or higher.
 
 
 # Creating Custom Rewards
-to be done
+## Step One - Creating the class
+> [!NOTE]
+> For real-world examples of what requirements look like, see [here](https://github.com/wolfieboy09/ResearchTree/tree/master/src/main/java/dev/wolfieboy09/researchtree/rewards)
+
+Step one for creating a reward is making the `record` class that implements `ResearchReward`. For this example, the reward will be dislaying a title on the player's screen.
+
+```java
+public record TitleReward( 
+  Component message
+) implements ResearchReward {
+   // The codec defines how the JSON structure looks for this reward.
+    public static final MapCodec<TitleReward> CODEC = RecordCodecBuilder.mapCodec(instance ->
+            instance.group(
+                    ComponentSerialization.CODEC.fieldOf("message").forGetter(TitleReward::message)
+            ).apply(instance, TitleReward::new)
+    );
+
+    // This is where we grant the reward to the player.
+    @Override
+    public void grant(Player player, Level level) {
+        if (player instanceof ServerPlayer serverPlayer) {
+            serverPlayer.connection.send(new ClientboundSetTitlesTextPacket(message));
+        }
+    }
+
+    // This is the text that will be displayed in the research details panel.
+    @Override
+    public Component getDisplayText() {
+        return Component.translatable("reward.my_mod.title", this.message);
+    }
+
+    // Here is where we point to the reward type.
+    @Override
+    public ResearchRewardType<?> getType() {
+        return MyRewardTypes.TITLE.get();
+    }
+}
+```
+
+# Step Two - Registration
+Now, for the reward to exist, it needs to be registered.
+```java
+public class MyRewardTypes {
+    public static final DeferredRegister<ResearchRewardType<?>> REWARD_TYPES =
+            DeferredRegister.create(RTRewardTypes.REWARD_TYPE_REGISTRY_KEY, "mod_id");
+
+    public static final DeferredHolder<ResearchRewardType<?>, ResearchRewardType<TitleReward>> TITLE =
+            REWARD_TYPES.register("title", () -> new ResearchRewardType<>(TitleReward.CODEC));
+}
+```
+Don't forget to register with the mod event bus (as per any registry), and it can be used!
+
+Now you can use the reward created like this:
+```json
+{
+  "id": "mod_id:title",
+  "message": "Research Complete!"
+}
+```
 
 # Datagen
 Lazyness empire, but also really useful and not time-consuming.
