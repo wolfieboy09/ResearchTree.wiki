@@ -2,12 +2,11 @@
 Want to add support for RT or make an addon? Just the right place for you!
 Inside `build.gradle`, add the following:
 > [!NOTE]
-> This may look different depending if you are using `build.gradle` or `build.gradle.kts` (Kotlin).
+> This may look different depending on whether you are using `build.gradle` or `build.gradle.kts` (Kotlin).
 
 ```groovy
 repositories {
-
-   // Add this to your repositories block
+    // Add this to your repositories block
     maven {
         name = "Wolfieboy09's Maven"
         url = "https://maven.cloudsmith.io/wofieboy09/research-tree/"
@@ -22,7 +21,7 @@ dependences {
 
 Now that it is set up, inside `gradle.properties`, add the following:
 ```properties
-researchtree_version=0.0.1 // Change this to your desired version of Research Tree.
+researchtree_version=0.0.1 // Change this to your desired Research Tree version.
 ```
 
 # Creating Custom Requirements
