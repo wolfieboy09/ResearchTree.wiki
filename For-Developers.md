@@ -219,33 +219,33 @@ public class MyResearchNodeDataGen extends ResearchNodeProvider {
            // By default, this will be a lang key of researchnode.mod_id.epic_node
           .title(Component.literal("epic node"))
      
-          // By default, there will be no description.
-          .description(Component.literal("some super cool description"))
+           // By default, there will be no description.
+           .description(Component.literal("some super cool description"))
 
-          // By default, no previous research nodes (prerequisites) would be required.
-          // You can also do a list of resource locations for ease.
-          .prerequisite(ResourceLocation.fromNamespaceAndPath("some_mod", "needed_node"))
+           // By default, no previous research nodes (prerequisites) would be required.
+           // You can also do a list of resource locations for ease.
+           .prerequisite(ResourceLocation.fromNamespaceAndPath("some_mod", "needed_node"))
 
-         // By default, no requirements would be needed.
-         // For this example, make 500 dirt blocks to be required
-         .requires(new ItemRequirement(Items.DIRT, 500))
+          // By default, no requirements would be needed.
+          // For this example, make 500 dirt blocks to be required
+          .requires(new ItemRequirement(Items.DIRT, 500))
 
-         // By default, no rewards would be granted.
-         // For this example, we grant one diamond.
-         .reward(new ItemReward(Items.DIAMOND, 1)
+          // By default, no rewards would be granted.
+          // For this example, we grant one diamond.
+          .reward(new ItemReward(Items.DIAMOND, 1)
 
-         // By default, the main uncategorized category will be used.
-         // For this example, we will assign this node to another category.
-         .category(ResourceLocation.fromNamespaceAndPath("mod_id", "epic_research"))
+          // By default, the main uncategorized category will be used.
+          // For this example, we will assign this node to another category.
+          .category(ResourceLocation.fromNamespaceAndPath("mod_id", "epic_research"))
 
-         // By default, the node will be shown.
-         // When the node is marked hidden, it will not be shown until all parent nodes are completed.
-         .hidden()
+          // By default, the node will be shown.
+          // When the node is marked hidden, it will not be shown until all parent nodes are completed.
+          .hidden()
 
-         // By default, research will take 100 ticks per percent.
-         // For this example, each percent of progress takes 200 ticks.
-         // You can also use .tpp(<ticks>) for shorthand.
-         .ticksPerPercent(200)
+          // By default, research will take 100 ticks per percent.
+          // For this example, each percent of progress takes 200 ticks.
+          // You can also use .tpp(<ticks>) for shorthand.
+          .ticksPerPercent(200)
    }
 }
 ```
