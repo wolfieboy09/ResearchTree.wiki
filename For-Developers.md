@@ -170,7 +170,7 @@ public record TitleReward(
 }
 ```
 
-# Step Two - Registration
+## Step Two - Registration
 Now, for the reward to exist, it needs to be registered.
 ```java
 public class MyRewardTypes {
@@ -251,4 +251,6 @@ public class MyResearchNodeDataGen extends ResearchNodeProvider {
 ```
 
 ## Creating Categories
-to be done
+```java
+
+```
