@@ -194,6 +194,11 @@ Now you can use the reward created like this:
 # Datagen
 Lazyness empire, but also really useful and not time-consuming.
 
+> [!NOTE]
+> Generations for nodes and categories are automatically registered for writing. \
+> Unlike recipe datagen, where you need `.save()` on everything, `generate` is called first, then registered for your convenience. \
+> (This is also a massive nit-pick for me when it comes to doing things easier.)
+
 ## Creating Research Nodes
 ```java
 // You need to extend the provider
@@ -252,5 +257,29 @@ public class MyResearchNodeDataGen extends ResearchNodeProvider {
 
 ## Creating Categories
 ```java
+//Category generation is all under "ResearchCategoryProvider"
+public class MyCategoryProviderThingy extends ResearchCategoryProvider {
+  public MyCategoryProviderThingy(PackOutput output) {
+     // Mod id and PackOutput are required
+     super("mod_id", output);
+  }
 
+  protected void generate() {
+    // Automatically gets constructed as mod_id:epic_category
+    category("epic_category")
+        // By default, the name would get constructed as "category.mod_id.epic_category" (the mod id + category id)
+        .name(Component.literal("Epic place!!"))
+
+        // By default, no description would be shown
+        // You may also do ".description()" and it will default to using "category.mod_id.category_id.description"
+        .description(Component.literal("my cool category"))
+
+        // The icon for this category.
+        // By default, the icon would be nothing (air).
+        // You can also use anything that implements ItemLike
+        .icon(Items.DIAMOND)
+
+       //TODO: add more methods in here wolfie       
+  }
+}
 ```
