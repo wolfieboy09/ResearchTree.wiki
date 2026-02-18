@@ -256,6 +256,11 @@ public class MyResearchNodeDataGen extends ResearchNodeProvider {
 ```
 
 ## Creating Categories
+> [!IMPORTANT]
+> How **sort order** works is from **lowest value** to the **highest value**. \
+> Zero will appear at the top of the list, while higher numbers appear lower on the list. \
+> If two categories have the same sort order, it will be sorted alphabetically.
+ 
 ```java
 //Category generation is all under "ResearchCategoryProvider"
 public class MyCategoryProviderThingy extends ResearchCategoryProvider {
@@ -278,8 +283,15 @@ public class MyCategoryProviderThingy extends ResearchCategoryProvider {
         // By default, the icon would be nothing (air).
         // You can also use anything that implements ItemLike
         .icon(Items.DIAMOND)
+        
+        // Defines what research node(s) need to be completed in order to unlock this category.
+        // By default, this category will be unlocked at all times.
+        // For a list of nodes to be unlocked, a List can be provided.
+        .unlockRequirement(ResourceLocation.fromNamespaceAndPath("mod_id", "some_node"))
 
-       //TODO: add more methods in here wolfie       
+       // Default sort order is 0.
+       // For info on sort order, please see the above block explaining how sort order works 
+       .sortOrder(2);
   }
 }
 ```
