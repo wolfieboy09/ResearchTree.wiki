@@ -5,6 +5,7 @@
 > This will all be inside the `data` directory. \
 > All **categories** go inside `researchtree/categories`. \
 > All **research nodes** go inside `researchtree/research`.
+> `data/<namespace>/researchtree/<rest of stuff here>`
 
 # Creating Research Nodes
 > [!IMPORTANT]
