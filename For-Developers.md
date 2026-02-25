@@ -14,7 +14,16 @@ repositories {
 }
 
 dependences {
-  implementation "dev.wolfieboy09.mods:researchtree:${researchtree_version}"
+  // For RT addons, you would do this
+  api("dev.wolfieboy09.researchtree:ResearchTree:${researchtree_version}")
+
+  // For adding compatibility for RT, you would do something this
+  // Compile against the mod
+  compileOnly("dev.wolfieboy09.researchtree:ResearchTree:${researchtree_version}")
+
+  // Have it not be a required dependency and run locally at runtime
+  localRuntime("dev.wolfieboy09.researchtree:ResearchTree:${researchtree_version}")
+
 }
 
 ```
