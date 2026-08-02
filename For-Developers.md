@@ -224,11 +224,7 @@ public class MyResearchNodeDataGen extends ResearchNodeProvider {
       node("epic_node")
           // By default, this will be air.
           // This will use the dirt block for the icon
-          .icon(Items.DIRT) 
-          
-          // Setting the pos for the node is super important.
-          // By default, this will be "0, 0". You should 200% set the pos.
-          .pos(1, 2) 
+          .icon(Items.DIRT)
  
            // By default, this will be a lang key of researchnode.mod_id.epic_node
           .title(Component.literal("epic node"))
@@ -300,7 +296,10 @@ public class MyCategoryProviderThingy extends ResearchCategoryProvider {
 
        // Default sort order is 0.
        // For info on sort order, please see the above block explaining how sort order works 
-       .sortOrder(2);
+       .sortOrder(2)
+
+       // How many nodes can be active at once. Defaults to Config.DEFAULT_CATEGORY_MAX_ACTIVE_RESEARCH
+       .maxActiveResearch(4);
   }
 }
 ```
