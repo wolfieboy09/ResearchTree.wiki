@@ -21,12 +21,6 @@ This structure will have all optional values listed as well, for clarity on what
 {
   // This defines the ID of the research node. This part is not necessary (read the important statement above) to add to your JSON.
   "id": "namespace:path",
-
-  // REQUIRED - The grid position of where this node should be placed in
-  "pos": {
-    "x": 0,
-    "y": 0
-  }
   
   // OPTIONAL (defaults to air) - This defines the item (or block) icon to render. This may change in a future update to allow any 16x16 or 32x32 texture that is not an item.
   "icon": {
