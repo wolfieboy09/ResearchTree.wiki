@@ -9,7 +9,7 @@ repositories {
     // Add this to your repositories block
     maven {
         name = "Wolfieboy09's Maven"
-        url = "https://maven.cloudsmith.io/wofieboy09/research-tree/"
+        url = "https://maven.cloudsmith.io/wolfieboy09/research-tree/"
     }
 }
 
